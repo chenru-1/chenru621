@@ -77,9 +77,16 @@
 
         .catalog-list {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            grid-template-columns: repeat(3, 1fr);
             gap: 18px;
             list-style: none;
+        }
+
+        /* 窄屏（手机）时退回单列，避免卡片过挤 */
+        @media (max-width: 560px) {
+            .catalog-list {
+                grid-template-columns: 1fr;
+            }
         }
 
         .catalog-list a {
@@ -224,6 +231,24 @@
                     </a>
                 </li>
                 <li>
+                    <a href="./js_boj_fun.html">
+                        <strong>抓小球游戏</strong>
+                        <span>函数的三个方法（call/apply/bind）应用小游戏</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="./js_obj_gun.html">
+                        <strong>JS 内部对象</strong>
+                        <span>Math、Date、Array 等内部对象练习</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="./event.html">
+                        <strong>事件的冒泡与捕获</strong>
+                        <span>事件流机制演示：冒泡与捕获阶段实践</span>
+                    </a>
+                </li>
+                <li>
                     <a href="./tab.html">
                         <strong>Tab 选项卡</strong>
                         <span>可复用选项卡组件与事件监听实践</span>
@@ -272,9 +297,10 @@
         <section class="prompt">
             <h2>本次任务提示词</h2>
             <p>
-                要求项目一比一还原，使用trae，代码按照之前上课设定的规则，所有 CSS 类名、id、JS 变量必须以 `c` 开，
-                注释也要有你的姓名。github仓库名称要包含自己姓名全拼。
-                （根据课堂测试素材：旅游投诉栏目三个 Tab 状态——最新投诉 / 官方回应 / 追踪调查）
+                给我生成一个LLM实践测试展示页面：每块下面都有一块截图块，放实测截图，知识库的两张截图（同一页面上下两截）放在一起展示。
+                五大板块：中华美食街在线客服、悦厨在线客服、知识库问答（RAG 检索增强）、图像识别（Qwen3-VL）、语音识别（Qwen3-Omni），
+                每个板块附功能描述、能力标签（模型 / 接口）与实测效果图，项目地址 localhost:8621。
+                （继续遵守课堂规则：cr_ 前缀命名、文件头注释含作者与模型、返回首页链接、提示词记入 cr_prompt.md）
             </p>
         </section>
     </main>
